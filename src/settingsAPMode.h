@@ -1,5 +1,5 @@
-#ifndef _APMODECONFIG_h
-#define _APMODECONFIG_h
+#ifndef SETTINGS_APMODE_H
+#define SETTINGS_APMODE_H
 
 #include "common.h"
 #include <IotWebConfAsync.h>

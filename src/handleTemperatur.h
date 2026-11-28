@@ -1,7 +1,7 @@
-// TemperaturHandling.h
+// handleTemperatur.h
 
-#ifndef _TEMPERATURHANDLING_h
-#define _TEMPERATURHANDLING_h
+#ifndef _HANDLETEMPERATUR_h
+#define _HANDLETEMPERATUR_h
 
 #if defined(ARDUINO) && ARDUINO >= 100
 	#include "arduino.h"
@@ -9,8 +9,8 @@
 	#include "WProgram.h"
 #endif
 
-extern void TemperaturInit();
-extern void TemperaturLoop();
+extern void setupTemperatur();
+extern void loopTemperature();
 extern volatile float GetTemperatur();
 
 #endif

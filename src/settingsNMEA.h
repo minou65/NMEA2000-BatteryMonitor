@@ -1,7 +1,7 @@
-// NMEAConfig.h
+// settingsNMEA.h
 
-#ifndef _NMEACONFIG_h
-#define _NMEACONFIG_h
+#ifndef SETTINGS_NMEA_H
+#define SETTINGS_NMEA_H
 
 #if defined(ARDUINO) && ARDUINO >= 100
 	#include "arduino.h"

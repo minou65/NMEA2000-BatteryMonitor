@@ -1,5 +1,5 @@
-#ifndef _SENSORHANDLING_h
-#define _SENSORHANDLING_h
+#ifndef _HANDLESENSOR_h
+#define _HANDLESENSOR_h
 
 #if defined(ARDUINO) && ARDUINO >= 100
 #include "arduino.h"
@@ -9,7 +9,7 @@
 
 extern bool updateINA226Config;
 
-void sensorInit();
-void sensorLoop();
+void setupSensor();
+void loopSensor();
 
 #endif

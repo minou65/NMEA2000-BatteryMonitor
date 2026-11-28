@@ -2,8 +2,8 @@
 #include <EventLogger.h>
 
 #include "common.h"
-#include "statusHandling.h"
-#include "BatteryConfig.h"
+#include "handleStatus.h"
+#include "settingsBattery.h"
 
 const double MAX_FLOAT = 3.4E+38; // nax value for float
 const double MIN_FLOAT = -3.4E+38; // min value forfloat

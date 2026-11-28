@@ -1,7 +1,7 @@
-// webhandling.h
+// handleWeb.h
 
-#ifndef _WEBHANDLING_h
-#define _WEBHANDLING_h
+#ifndef _HANDLEWEB_h
+#define _HANDLEWEB_h
 
 #include <Arduino.h>
 #include <IotWebConfAsyncTab.h>
@@ -28,10 +28,8 @@ const char wifiInitialApPassword[] = "123456789";
 #define ON_LEVEL LOW
 #endif
 
-extern void wifiSetup();
-extern void wifiLoop();
-
-extern void wifiStoreConfig();
+extern void setupWeb();
+extern void loopWeb();
 
 extern AsyncIotWebConfTab iotWebConf;
 

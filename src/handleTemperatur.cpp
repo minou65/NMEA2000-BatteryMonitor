@@ -4,10 +4,10 @@
 #include <DallasTemperature.h>
 #include <neotimer.h>
 #include <EventLogger.h>
+#include <neotimer.h>
 
 #include "common.h"
-#include "neotimer.h"
-#include "TemperaturHandling.h"
+#include "handleTemperatur.h"
 
 static const float TemperatureCalibrationFactor = 1;
 
@@ -21,13 +21,13 @@ Neotimer sensorTimer = Neotimer(UPDATE_INTERVAL);
 
 volatile float Temperatur = 0.0f;
 
-void TemperaturInit() {
+void setupTemperatur() {
     sensors.begin(); // Start up the library
 	sensors.setResolution(10); // Set the resolution to 10 bit (can be 9, 10, 11, or 12)
     sensorTimer.start();
 }
 
-void TemperaturLoop() {
+void loopTemperature() {
     
     if (sensorTimer.repeat()) {
 		sensors.requestTemperatures(); // Send the command to get temperatures

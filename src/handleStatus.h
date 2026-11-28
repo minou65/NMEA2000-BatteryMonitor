@@ -1,5 +1,5 @@
-#ifndef STATUS_HANDLING_H
-#define STATUS_HANDLING_H
+#ifndef HANDLE_STATUS_H
+#define HANDLE_STATUS_H
 
 #include <Arduino.h>
 
@@ -121,4 +121,4 @@ public:
 
 extern BatteryStatus batteryStatus;
 
-#endif // STATUS_HANDLING_H
+#endif // HANDLE_STATUS_H

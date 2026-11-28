@@ -16,12 +16,12 @@
 
 #include "common.h"
 #include "html.h"
-#include "webHandling.h"
-#include "statusHandling.h"
+#include "handleWeb.h"
+#include "handleStatus.h"
 #include "favicon.h"
-#include "BatteryConfig.h"
-#include "NMEAConfig.h"
-#include "APModeConfig.h"
+#include "settingsBattery.h"
+#include "settingsNMEA.h"
+#include "settingsAPMode.h"
 
 // -- Method declarations.
 void handleSetRuntime(AsyncWebServerRequest* request);
@@ -75,16 +75,12 @@ protected:
 };
 CustomHtmlFormatProvider* customHtmlFormatProvider = nullptr;
 
-void wifiStoreConfig() {
-    iotWebConf.saveConfig();
-}
-
 void wifiConnected(){
     WiFi.setSleep(false);
     LOG_INFO("WiFi modem sleep disabled");  
 }
 
-void wifiSetup() {
+void setupWeb() {
     iotWebConf.setStatusPin(STATUS_PIN,ON_LEVEL);
     iotWebConf.setConfigPin(CONFIG_PIN);
 
@@ -185,7 +181,7 @@ void wifiSetup() {
     }
 }
 
-void wifiLoop() {
+void loopWeb() {
 
     if (SaveParams) {
         eventLogger.log(F("Parameters are changed,save them"));

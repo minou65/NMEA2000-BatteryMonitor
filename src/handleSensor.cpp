@@ -6,9 +6,9 @@
 #include "common.h"
 #include "INA226.h"
 #include "INA226EnumToString.h"
-#include "sensorHandling.h"
-#include "statusHandling.h"
-#include "BatteryConfig.h"
+#include "handleSensor.h"
+#include "handleStatus.h"
+#include "settingsBattery.h"
 
 bool debugAhCounter = false;
 bool debugMode = false;
@@ -24,15 +24,6 @@ Neotimer savePreferenceTimer = Neotimer(180 * 60 * 1000); // 3 hours
 
 IRAM_ATTR void alert(void) { ++alertCounter; }
 
-String getCurrentTime() {
-    time_t now_ = time(nullptr);
-    struct tm* timeInfo_ = localtime(&now_);
-
-    char buffer_[9]; // Puffer f�r "H:m:s"
-    strftime(buffer_, sizeof(buffer_), "%H:%M:%S", timeInfo_);
-
-    return String(buffer_);
-}
 
 uint16_t translateConversionTime(ina226_shuntConvTime_t time) {
     uint16_t result_ = 0;
@@ -115,7 +106,7 @@ void checkConfig() {
     LOG_DEBUG_AT(1, "Shunt max current:     %i A", shuntConfig.MaxCurrent());
 }
 
-void setupSensor() {
+void setupINA226() {
     // Default INA226 address is 0x40
     INA226Initialized = ina.begin();
     statisticsTimer.start();
@@ -150,11 +141,11 @@ void setupSensor() {
     sampleTime = (conversionTimeShunt_ + conversionTimeBus_) * samples_ * 0.000001;
 }
 
-void sensorInit() {
+void setupSensor() {
     Wire.begin(INA226_SDA_PIN, INA226_SCL_PIN); 
     attachInterrupt(digitalPinToInterrupt(INA226_ALERT_PIN), alert, FALLING);
 
-    setupSensor();
+    setupINA226();
 
     batteryStatus.begin();
 
@@ -188,7 +179,7 @@ void updateAhCounter() {
     }
 }
 
-void sensorLoop() {
+void loopSensor() {
     unsigned long now_ = millis();
 
     if (savePreferenceTimer.repeat()) {

@@ -24,7 +24,6 @@ extern bool debugConsumption;
 #define STRING_LEN 50
 #define NUMBER_LEN 10
 #define DATE_LEN 11
-#define TIME_LEN 6
 
 extern bool ParamsChanged;
 extern bool SaveParams;
@@ -35,7 +34,5 @@ extern char CustomName[64];
 extern char Version[];
 
 #define UPDATE_INTERVAL 1000
-
-extern String getCurrentTime();
 
 #endif // _COMMON_h

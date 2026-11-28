@@ -6,10 +6,11 @@
 - [NMEA Battery monitor](#nmea-battery-monitor)
 	- [Table of contents](#table-of-contents)
 	- [Description](#description)
+	- [Source code structure](#source-code-structure)
 	- [Disclaimer](#disclaimer)
 	- [Schema](#schema)
 	- [NMEA 2000](#nmea-2000)
-	- [Librarys](#librarys)
+	- [Libraries and build](#libraries-and-build)
 	- [Part list](#part-list)
 		- [Shunt housing](#shunt-housing)
 	- [Running values](#running-values)
@@ -70,7 +71,24 @@ The INA226 should be connected to the shunt so that charges going into the batte
 
  The system communicates via the NMEA 2000 protocol, sending temperature values and alarms as NMEA 2000 messages over an NMEA bus. Configuration is done through a web interface, and real-time values can be viewed on a website. Additionally, there's a link on the configuration page for convenient firmware updates.
 
+## Source code structure
+The firmware entry point is `src/main.cpp`. Feature code follows a `handle*` naming pattern:
+
+- `handleNMEA.*` handles NMEA 2000 initialization and message processing.
+- `handleSensor.*` handles INA226 sensor setup and measurements.
+- `handleTemperatur.*` handles temperature sensor setup and sampling.
+- `handleWeb.*` handles WiFi and the web interface.
+- `handleStatus.*` implements battery status and statistics.
+
+Configuration is defined in `settingsAPMode.*`, `settingsBattery.h`, and `settingsNMEA.h`.
+The feature setup and loop functions are called from `main.cpp` (`setupNMEA`/`loopNMEA`,
+`setupSensor`/`loopSensor`, `setupTemperatur`/`loopTemperature`, and `setupWeb`/`loopWeb`).
+
  ## Disclaimer
+
+ > **Important hint**
+ > Although this project communicates using NMEA2000, neither the device nor its software is certified or officially approved as an NMEA2000 product. Full compliance with every detail of the NMEA2000 specification is not guaranteed. Connecting this device to an NMEA2000 network is your responsibility and at your own risk.
+
  | | |
  |-|-----------------|
  | <img src="img/warning.png" width="100" alt="warning"> | Always use a fuse in the + line from the battery to the sensor!! |
@@ -86,9 +104,13 @@ The following PGN's will be send
 - 127508
 - 127513
 
-## Librarys 
+## Libraries and build
 
-The Software has been created using Visual Studio with the addon Visual Micro. In order to build it you also need some libraries.
+This project uses PlatformIO with the Arduino framework for the ESP32. The environment is
+configured in `platformio.ini` as `wemos_d1_mini32`. Run `pio run` from the project root to
+build the firmware.
+
+The firmware also uses the following libraries:
 
 - Wire
 - [OneWire (2.3.7)](https://github.com/PaulStoffregen/OneWire)
@@ -97,11 +119,13 @@ The Software has been created using Visual Studio with the addon Visual Micro. I
 - [NMEA2000_ESP32](https://github.com/ttlappalainen/NMEA2000_esp32)
 - [AsyncTCP (3.2.6) __*__](https://github.com/mathieucarbou/AsyncTCP)
 - [ESPAsyncWebServer (3.3.12) __*__](https://github.com/mathieucarbou/ESPAsyncWebServer)
-- [WebSerial (2.0.7) __*__](https://github.com/ayushsharma82/WebSerial)
 - [IotWebConf](https://github.com/minou65/IotWebConf)
 - [IotWebConfAsync (1.0.2) __*__](https://github.com/minou65/IotWebConfAsync)
 - [IotWebRoot](https://github.com/minou65/IotWebRoot)
 - [ArduinoJson](https://github.com/bblanchon/ArduinoJson)
+- EventLogger
+- neotimer
+- RebootManager
 - [Preferences](https://github.com/espressif/arduino-esp32/tree/master/libraries/Preferences) (ESP32 built-in)
 - [WiFi](https://github.com/espressif/arduino-esp32/tree/master/libraries/WiFi) (ESP32 built-in)
 - [Update](https://github.com/espressif/arduino-esp32/tree/master/libraries/Update) (ESP32 built-in)

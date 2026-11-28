@@ -1,8 +1,8 @@
 #include "common.h"
-#include "NMEAHandling.h"
-#include "statusHandling.h"
-#include "BatteryConfig.h"
-#include "NMEAConfig.h"
+#include "handleNMEA.h"
+#include "handleStatus.h"
+#include "settingsBattery.h"
+#include "settingsNMEA.h"
 
 #include <esp_mac.h>
 
@@ -177,7 +177,7 @@ void CheckN2kSourceAddressChange() {
     }
 }
 
-void N2kInit() {
+void setupNMEA() {
     LOG_INFO("Initializing NMEA 2000...");
     uint8_t chipid[6];
     uint32_t id = 0;
@@ -225,17 +225,11 @@ void N2kInit() {
 void SendN2kBattery(void) {
     tN2kMsg N2kMsg_;
 
-    const Statistics& stats_ = batteryStatus.statistics();
-
     unsigned int BatteryTimeToGo_ = batteryStatus.tTg();
     float BatteryCurrent_ = batteryStatus.current();
     float BatteryVoltage_ = batteryStatus.voltage();
-    double BatteryAvgConsumption_ = batteryStatus.averageCurrent();
-    double BatteryPower_ = roundf(batteryStatus.current() * batteryStatus.voltage());
     double BatteryTemperature_ = batteryStatus.temperatur();
-    double BatteryConsumedAs_ = roundf(stats_.consumedAs / 3.6);
     double BatterySOC_ = batteryStatus.soc();
-    byte BatterIsFull_ = batteryStatus.isFull();
     
     if (DCBatStatusScheduler.IsTime()) {
         DCBatStatusScheduler.UpdateNextTime();
@@ -308,7 +302,7 @@ void SendN2kBattery(void) {
     }
 }
 
-void N2Kloop() {
+void loopNMEA() {
 
     SendN2kBattery();
     NMEA2000.ParseMessages();

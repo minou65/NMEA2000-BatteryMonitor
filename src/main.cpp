@@ -7,11 +7,11 @@
 #include <build_version.h>
 
 #include "common.h"
-#include "StatusHandling.h"
-#include "SensorHandling.h"
-#include "webHandling.h"
-#include "TemperaturHandling.h"
-#include "NMEAHandling.h"
+#include "handleStatus.h"
+#include "handleSensor.h"
+#include "handleWeb.h"
+#include "handleTemperatur.h"
+#include "handleNMEA.h"
 
 //Foward declarations
 void loop2(void* parameter);
@@ -52,15 +52,15 @@ void setup() {
     LOG_DEBUG("Reboot count: %d", RebootManager::getRebootCount());
     LOG_DEBUG("Last reboot reason: %s", RebootManager::getLastRebootReasonText().c_str());
 
-    wifiSetup();
+    setupWeb();
     LOG_OK("WiFi initialized");
     
-    sensorInit();
-    TemperaturInit();
+    setupSensor();
+    setupTemperatur();
     LOG_OK("Sensors initialized");
 
     LOG_INFO("Setting up NMEA2000...");
-    N2kInit();
+    setupNMEA();
 
     xTaskCreatePinnedToCore(
         loop2, /* Function to implement the task */
@@ -87,9 +87,9 @@ void loop() {
         ParamsChanged = false;
     }
 
-    wifiLoop();
-    sensorLoop();
-    N2Kloop();
+    loopWeb();
+    loopSensor();
+    loopNMEA();
 
     batteryStatus.setTemperatur(GetTemperatur());
 
@@ -99,7 +99,7 @@ void loop() {
 void loop2(void* parameter) {
     esp_task_wdt_add(NULL);
     for (;;) {   // Endless loop
-        TemperaturLoop();
+        loopTemperature();
         esp_task_wdt_reset();
         vTaskDelay(1000);
     }

@@ -1,4 +1,4 @@
-#include "APModeConfig.h"
+#include "settingsAPMode.h"
 
 APModeConfig apModeConfig;
 

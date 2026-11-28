@@ -1,7 +1,7 @@
-// BatteryConfig.h
+// settingsBattery.h
 
-#ifndef _BATTERYCONFIG_h
-#define _BATTERYCONFIG_h
+#ifndef SETTINGS_BATTERY_H
+#define SETTINGS_BATTERY_H
 
 #if defined(ARDUINO) && ARDUINO >= 100
 	#include "arduino.h"
@@ -43,7 +43,6 @@ public:
         return (voltageDrop_mV / 1000.0f) / maxCurrent_A;
     };
 
-    float VoltageDropmV() { return atof(_shuntVoltageDropValue); };
     float MaxCurrent() { return atof(_maxCurrentValue); };
     float VoltageCalibrationFactor() { return atof(_VoltageCalibrationFactorValue); };
     float CurrentCalibrationFactor() { return atof(_CurrentCalibrationFactorValue); };
@@ -129,7 +128,6 @@ public:
         snprintf(_chargeEfficiencyID, STRING_LEN, "%s-chargeefficiency", this->getId());
         snprintf(_minSocID, STRING_LEN, "%s-minsoc", this->getId());
         snprintf(_BatteryReplacmentDateID, STRING_LEN, "%s-batteryreplacmentdate", this->getId());
-        snprintf(_BatteryReplacmentTimeID, STRING_LEN, "%s-batteryreplacmenttime", this->getId());
         snprintf(_BatteryManufacturerID, STRING_LEN, "%s-batterymanufacturer", this->getId());
 
         addItem(&_BatType);
@@ -149,7 +147,6 @@ public:
     uint16_t ChargeEfficiency_Percent() { return (uint16_t)atoi(_chargeEfficiencyValue); };
     uint16_t MinSoc_Percent() { return (uint16_t)atoi(_minSocValue); };
     const char* ReplacmentDate() { return _BatteryReplacmentDateValue; };
-    const char* ReplacmentTime() { return _BatteryReplacmentTimeValue; };
     const char* Manufacturer() { return _BatteryManufacturerValue; };
 
     void applyDefaultValues() {
@@ -172,7 +169,6 @@ private:
     char _chargeEfficiencyValue[NUMBER_LEN];
     char _minSocValue[NUMBER_LEN];
     char _BatteryReplacmentDateValue[DATE_LEN];
-    char _BatteryReplacmentTimeValue[TIME_LEN];
     char _BatteryManufacturerValue[STRING_LEN];
 
     // ID buffers - MUST be declared BEFORE the Parameter members
@@ -183,7 +179,6 @@ private:
     char _chargeEfficiencyID[STRING_LEN];
     char _minSocID[STRING_LEN];
     char _BatteryReplacmentDateID[STRING_LEN];
-    char _BatteryReplacmentTimeID[STRING_LEN];
     char _BatteryManufacturerID[STRING_LEN];
 
     // Parameter members - initialized in declaration
