@@ -140,8 +140,7 @@ void setupWeb() {
     server.on("/", HTTP_GET, [](AsyncWebServerRequest* request) { handleRoot(request); });
     
     server.on("/config", HTTP_ANY, [](AsyncWebServerRequest* request) {
-        auto* asyncWebRequestWrapper = new AsyncWebRequestWrapper(request);
-        iotWebConf.handleConfig(asyncWebRequestWrapper);
+        iotWebConf.handleConfig(request);
         }
     );
 
